@@ -11,8 +11,8 @@ public class MesaFilosofos {
 	}
 	
 	public synchronized void cogerTenedor(int idFil) throws InterruptedException {
-		int tenDcha = idFil;
-		int tenIzda = (idFil + 1) % tenedores.length;
+		int tenDcha = idFil-1;
+		int tenIzda = idFil % tenedores.length;
 		
 		int primero = Math.min(tenDcha, tenIzda);
 		int segundo = Math.max(tenDcha, tenIzda);
@@ -28,16 +28,17 @@ public class MesaFilosofos {
 		
 		tenedores[segundo] = true;
 		
-		System.out.println("El filósofo " + idFil + " está empezando a comer.");
+		System.out.println("El filósofo " + idFil + " tiene tenedores y está empezando a comer.");
 	}
 	
 	public synchronized void dejarTenedor(int idFil) throws InterruptedException {
-		int tenDcha = idFil;
-		int tenIzda = (idFil + 1) % tenedores.length;
+		int tenDcha = idFil-1;
+		int tenIzda = idFil % tenedores.length;
 		
-		int primero = Math.min(tenDcha, tenIzda);
-		int segundo = Math.max(tenDcha, tenIzda);
+		tenedores[tenDcha] = false;
+		tenedores[tenIzda] = false; 
 		
-		
+		System.out.println("El filósofo " + idFil + " ha dejado de comer y los tenedores.");
+		notifyAll();
 	}
 }
